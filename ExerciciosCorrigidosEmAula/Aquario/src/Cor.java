@@ -1,0 +1,35 @@
+public class Cor {
+    private String nome;
+    private int r, g, b;
+
+    // Construtor
+    public Cor(String nome, int r, int g, int b) {
+        this.nome = nome;
+        this.r = r;
+        this.g = g;
+        this.b = b;
+    }
+
+    // Getters
+    public String getNome() {
+        return nome;
+    }
+
+    public int getR() {
+        return r;
+    }
+
+    public int getG() {
+        return g;
+    }
+
+    public int getB() {
+        return b;
+    }
+
+    // toString
+    @Override
+    public String toString() {
+        return nome + " (" + r + ", " + g + ", " + b + ")";
+    }
+}

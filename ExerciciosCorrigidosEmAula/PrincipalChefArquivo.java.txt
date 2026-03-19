@@ -1,0 +1,60 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+public class PrincipalChefArquivo {
+	public static void main(String[] args) {
+		String nome = "Carlos";
+		int idade = 87;
+
+		String[] nomesIngredientes = {"Ovo", "Açúcar", "Brócolis", "Leite", "Cacau", 
+				"Sal", "Amendoim", "Batata", "Repolho", "Mel", "Leite Ninho", "Arroz",
+				"Feijão", "Macarrão", "Frango", "Farinha", "Tomate", "Abacate", 
+				"Azeite", "Pimenta", "Uva Passa", "Maisena", "Tapioca", "Canela", 
+				"Alecrim", "Fermento", "Queijo", "Manteiga", "Peixe", "Cebola"};
+
+		try {
+
+			Scanner s = new Scanner(new File("entrada.txt")); //abre o arquivo "entrada.txt" para leitura
+			/*o arquivo deve estar na pasta do projeto do Eclipse ou deve ser 
+			 * informado o caminho completo do arquivo no parâmetro*/
+			
+			int quantidadeDeReceitas = Integer.parseInt(s.nextLine()); //pega a primeira linha do arquivo e transforma em inteiro
+			Receita[] receitas = new Receita[quantidadeDeReceitas];
+			int i=0;
+			while(s.hasNext()) {
+				String linha = s.nextLine(); //pega a próxima linha do arquivo
+				String[] separada = linha.split("#"); //separa a linha lida quando encontrar "#", criando um array de String como retorno
+				/*Por exemplo, seja uma linha do arquivo abaixo:
+				 
+				  Arroz doce#Coloque açúcar no arroz#doce
+				  
+				  O split("#") quebra esta String sempre que encontrar a String "#",
+				  gerando um array com as partes restantes. No exemplo da linha acima,
+				  o resultado do split("#") seria o array abaixo, com 3 posições:
+				  
+				  [Arroz doce] [Coloque açúcar no arroz] [doce]
+				        0                  1                2
+				  */
+				String nomeReceita = separada[0];
+				String modoPreparo = separada[1];
+				boolean salgada = separada[2].equalsIgnoreCase("salgada");
+				Ingrediente[] ingredientes = new Ingrediente[(int)(Math.random()*7+1)];
+				for(int j=0; j<ingredientes.length; j++) {
+					String nomeIngrediente = nomesIngredientes[(int)(Math.random()*nomesIngredientes.length)];
+					double preco = Math.random()*200+1;
+					int quantidade = (int)(Math.random()*20+1);
+					ingredientes[j] = new Ingrediente(nomeIngrediente, preco, quantidade);
+				}
+				receitas[i++] = new Receita(nomeReceita, ingredientes, modoPreparo, salgada);
+			}
+
+			Chef c = new Chef(nome, idade, receitas);
+			System.out.println(c);
+
+		} catch (FileNotFoundException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+}

@@ -1,0 +1,73 @@
+public class Aluno {
+	private String nome, matricula;
+	private double notaTrabalho, notaProva;
+	
+	public Aluno(String nome, String matricula, double notaTrabalho, double notaProva) {
+		this.nome = nome;
+		this.matricula = matricula;
+		this.notaTrabalho = notaTrabalho;
+		this.notaProva = notaProva;
+	}
+	
+	public Aluno(String nome, String matricula) {
+		this.nome = nome;
+		this.matricula = matricula;
+	}
+	
+	public String getNome() {
+		return nome;
+	}
+	
+	public String getMatricula() {
+		return matricula;
+	}
+	
+	public double getNotaTrabalho() {
+		return notaTrabalho;
+	}
+	
+	public double getNotaProva() {
+		return notaProva;
+	}
+	
+	public void setNome(String nome) {
+		this.nome = nome;
+	}
+	
+	public void setMatricula(String matricula) {
+		this.matricula = matricula;
+	}
+	
+	public void setNotaTrabalho(double notaTrabalho) {
+		this.notaTrabalho = notaTrabalho;
+	}
+	
+	public void setNotaProva(double notaProva) {
+		this.notaProva = notaProva;
+	}
+	
+	public double calculaMediaFinal() {
+		return notaTrabalho*0.33 + notaProva*0.67;
+	}
+	
+	public void imprimeInfo() {
+		System.out.println("Nome: "+nome);
+		System.out.println("Matrícula: "+matricula);
+		System.out.println("Nota da prova: "+notaProva);
+		System.out.println("Nota do trabalho: "+notaTrabalho);
+		System.out.println("Média final: "+calculaMediaFinal());
+	}
+	
+	public String toString() {
+		return "Nome: "+nome+" | Matrícula: "+matricula+" | Nota da prova: "+notaProva+" | Nota do trabalho: "+notaTrabalho;
+	}
+	
+}
+
+
+
+
+
+
+
+

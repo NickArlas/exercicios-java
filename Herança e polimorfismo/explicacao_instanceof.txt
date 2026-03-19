@@ -1,0 +1,28 @@
+O que é instanceof em Java?
+
+O operador instanceof é utilizado para verificar se um objeto pertence a
+uma classe específica ou a uma subclasse dela.
+
+Ele responde à pergunta: “Esse objeto é uma instância dessa classe?”
+
+Se for, o resultado é true. Se não for, false.
+
+Por que usar instanceof? Porque às vezes você tem uma variável de um
+tipo genérico (como Atleta), mas o objeto real pode ser um Nadador ou um
+Corredor. Antes de acessar métodos específicos, você precisa saber o
+tipo real.
+
+Exemplo: Atleta a = new Nadador(“Cielo”, 23, “borboleta”);
+
+if (a instanceof Nadador) { System.out.println(“É um nadador!”); }
+
+No exemplo acima, mesmo a variável sendo do tipo Atleta, o objeto que
+ela guarda é um Nadador, então a verificação retorna true.
+
+Uso típico: if (a instanceof Nadador) { Nadador n = (Nadador) a;
+System.out.println(“Categoria:” + n.getCategoria()); } else if (a
+instanceof Corredor) { Corredor c = (Corredor) a;
+System.out.println(“Peso:” + c.getPeso()); }
+
+Resumo: - instanceof verifica o tipo real do objeto. - Retorna true ou
+false. - Muito útil quando se trabalha com herança e polimorfismo.

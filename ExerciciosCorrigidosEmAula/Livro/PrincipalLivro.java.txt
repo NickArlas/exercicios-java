@@ -1,0 +1,29 @@
+import java.util.Scanner;
+
+public class PrincipalLivro {
+	public static void main(String[] args) {
+		Scanner s = new Scanner(System.in);
+		
+		System.out.print("Informe o título do livro 1: ");
+		String titulo = s.nextLine();
+		System.out.print("Informe o autor do livro 1: ");
+		String autor = s.nextLine();
+		System.out.print("Informe o ano de publicação do livro 1: ");
+		int anoPublicacao = Integer.parseInt(s.nextLine());
+		
+		Livro livro1 = new Livro(titulo, autor, anoPublicacao);
+		
+		System.out.print("Informe o título do livro 2: ");
+		titulo = s.nextLine();
+		System.out.print("Informe o autor do livro 2: ");
+		autor = s.nextLine();
+		System.out.print("Informe o ano de publicação do livro 2: ");
+		anoPublicacao = Integer.parseInt(s.nextLine());
+		
+		Livro livro2 = new Livro(titulo, autor, anoPublicacao);
+		System.out.println("Livro 1: "+livro1);
+		System.out.println("Livro 2: "+livro2);
+		
+		s.close();
+	}
+}
